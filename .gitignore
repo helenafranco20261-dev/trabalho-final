@@ -1,0 +1,7 @@
+# Dados pessoais do Spotify: NUNCA subir para o GitHub
+dados/*
+!dados/.gitkeep
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
