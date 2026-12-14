@@ -1,0 +1,3 @@
+# Cores do app: o verde do Spotify no lugar do vermelho padrão do Streamlit
+[theme]
+primaryColor = "#1DB954"

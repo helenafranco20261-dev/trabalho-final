@@ -1,22 +1,30 @@
-"""Classes que representam UMA reprodução do histórico do Spotify.
-
-Decisão de OO: `Registro` é abstrata e guarda o que é comum (data/hora e
-duração). Cada tipo de conteúdo (música, podcast) herda e define o que muda.
 """
+Cada "Registro" é UMA vez que alguém deu play em alguma coisa no Spotify.
+
+A ideia aqui foi usar herança: tudo que toca no Spotify tem uma data/hora e
+um tempo tocado, então isso fica na classe mãe (`Registro`). O que muda entre
+uma música e um podcast (artista, álbum, programa, episódio...) fica nas
+classes filhas.
+"""
+
 from abc import ABC, abstractmethod
 from datetime import datetime
 
 
 class Registro(ABC):
-    """Reprodução genérica. Não pode ser instanciada diretamente."""
+    """Uma reprodução qualquer. É abstrata, então não dá pra criar direto:
+    sempre vai ser uma música ou um podcast."""
 
-    # Reproduções com menos que isso são consideradas "puladas"
+    # Se tocou menos de 30 segundos, a gente considera que a pessoa pulou.
+    # (É o mesmo critério que o próprio Spotify usa pra contar um play.)
     LIMITE_PULADA_MS = 30_000
 
     def __init__(self, data_hora: datetime, ms_tocados: int):
         if ms_tocados < 0:
             raise ValueError("ms_tocados não pode ser negativo")
-        # Atributos "privados" (encapsulamento): acesso via @property
+
+        # O "_" na frente avisa que esses atributos são internos.
+        # Quem estiver de fora lê pelas @property lá embaixo (encapsulamento).
         self._data_hora = data_hora
         self._ms_tocados = ms_tocados
 
@@ -30,6 +38,7 @@ class Registro(ABC):
 
     @property
     def minutos(self) -> float:
+        # O Spotify guarda tudo em milissegundos; minuto é mais fácil de ler.
         return self._ms_tocados / 60_000
 
     @property
@@ -38,14 +47,14 @@ class Registro(ABC):
 
     @abstractmethod
     def categoria(self) -> str:
-        """Ex.: 'musica' ou 'podcast'. Cada filha implementa a sua."""
+        """'musica' ou 'podcast'. Cada filha responde a sua."""
 
     @abstractmethod
     def resumo(self) -> str:
-        """Texto curto descrevendo a reprodução."""
+        """Um textinho curto dizendo o que tocou."""
 
     def para_dict(self) -> dict:
-        """Converte para dicionário (usado para montar o DataFrame)."""
+        """Vira um dicionário, que depois vira uma linha da tabela do Pandas."""
         return {
             "data_hora": self._data_hora,
             "minutos": self.minutos,
@@ -55,6 +64,8 @@ class Registro(ABC):
 
 
 class RegistroMusica(Registro):
+    """Uma música que tocou."""
+
     def __init__(self, data_hora, ms_tocados, artista: str, faixa: str, album: str):
         super().__init__(data_hora, ms_tocados)
         self._artista = artista
@@ -72,12 +83,19 @@ class RegistroMusica(Registro):
         return f"{self._faixa} - {self._artista}"
 
     def para_dict(self) -> dict:
-        d = super().para_dict()
-        d.update({"artista": self._artista, "titulo": self._faixa, "album": self._album})
-        return d
+        # Aproveita o que a mãe já monta e só acrescenta o que é de música.
+        dados = super().para_dict()
+        dados.update({
+            "artista": self._artista,
+            "titulo": self._faixa,
+            "album": self._album,
+        })
+        return dados
 
 
 class RegistroPodcast(Registro):
+    """Um episódio de podcast que tocou."""
+
     def __init__(self, data_hora, ms_tocados, programa: str, episodio: str):
         super().__init__(data_hora, ms_tocados)
         self._programa = programa
@@ -90,7 +108,12 @@ class RegistroPodcast(Registro):
         return f"{self._episodio} ({self._programa})"
 
     def para_dict(self) -> dict:
-        d = super().para_dict()
-        # Usa a mesma coluna 'artista' para o programa, facilitando os rankings
-        d.update({"artista": self._programa, "titulo": self._episodio, "album": None})
-        return d
+        dados = super().para_dict()
+        # O nome do programa vai na mesma coluna "artista" das músicas.
+        # Assim o ranking de "quem você mais ouviu" funciona pros dois.
+        dados.update({
+            "artista": self._programa,
+            "titulo": self._episodio,
+            "album": None,
+        })
+        return dados
