@@ -1,49 +1,64 @@
-"""Análises sobre um Historico. Todas as classes têm o método `analisar()`.
-
-Decisão de OO: polimorfismo. O app chama `analisador.analisar()` sem saber
-qual análise está sendo feita; cada filha resolve do seu jeito.
 """
+As contas do app. Cada análise é uma classe, e todas têm o método `analisar()`.
+
+Isso é polimorfismo: o app só chama `analisar()` e cada classe resolve do seu
+jeito. Se eu quiser inventar uma análise nova, é só criar mais uma filha,
+sem mexer no resto.
+"""
+
 from abc import ABC, abstractmethod
 
 import pandas as pd
 
 from src.historico import Historico
 
+# O Spotify salva tudo em UTC (horário de Londres). Sem converter, alguém que
+# ouve música às 22h no Brasil ia aparecer ouvindo à 1h da manhã.
+FUSO = "America/Sao_Paulo"
+
 
 class Analisador(ABC):
     def __init__(self, historico: Historico):
         self._df = historico.para_dataframe()
+        if not self._df.empty:
+            self._df["data_hora"] = self._df["data_hora"].dt.tz_convert(FUSO)
 
     @abstractmethod
     def analisar(self) -> pd.DataFrame:
-        """Devolve um DataFrame com o resultado da análise."""
+        """Devolve uma tabela com o resultado da análise."""
 
 
 class AnalisadorArtistas(Analisador):
+    """Quem você mais ouviu."""
+
     def __init__(self, historico: Historico, n: int = 10):
         super().__init__(historico)
         self._n = n
 
     def analisar(self) -> pd.DataFrame:
-        """Top N artistas por minutos ouvidos."""
-        return (self._df.groupby("artista")["minutos"].sum()
-                .sort_values(ascending=False).head(self._n)
-                .reset_index())
+        return (
+            self._df.groupby("artista")["minutos"]
+            .sum()
+            .sort_values(ascending=False)
+            .head(self._n)
+            .reset_index()
+        )
 
 
 class AnalisadorHorarios(Analisador):
+    """Em que dia e hora você mais ouve música (vira o mapa de calor)."""
+
     def analisar(self) -> pd.DataFrame:
-        """Minutos por dia da semana x hora do dia (para o mapa de calor)."""
-        # TODO: considerar fuso horário (o Spotify grava em UTC)
         df = self._df.copy()
         df["hora"] = df["data_hora"].dt.hour
-        df["dia_semana"] = df["data_hora"].dt.dayofweek
+        df["dia_semana"] = df["data_hora"].dt.dayofweek  # 0 = segunda
         return df.groupby(["dia_semana", "hora"])["minutos"].sum().reset_index()
 
 
 class AnalisadorEvolucao(Analisador):
+    """Quanto você ouviu em cada mês."""
+
     def analisar(self) -> pd.DataFrame:
-        """Minutos ouvidos por mês."""
         df = self._df.copy()
         df["mes"] = df["data_hora"].dt.strftime("%Y-%m")
         return df.groupby("mes")["minutos"].sum().reset_index()
