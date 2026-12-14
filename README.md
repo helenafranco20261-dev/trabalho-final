@@ -1,9 +1,6 @@
 # 🎧 Meu Spotify em Números
 
-Sabe o Spotify Wrapped, que aparece todo fim de ano? Ele só mostra os últimos
-12 meses. Este projeto faz um **Wrapped da sua história musical inteira**:
-pega o histórico completo que o Spotify guarda sobre você e transforma em
-números e gráficos.
+Chegou o final do ano, e junto dele um dos momentos mais aguradados por todos os fanáticos por música, o spotify wrapped. Mas uma coisa que percebemos é que ele é limitado, ele só utiliza os dados do último ano e não explora a nossa evolução musical, e por isso, criamos o Meu Spotify em Números, um app que explora verdadeiramente a sua história musical a fundo.
 
 O app mostra:
 
@@ -13,12 +10,11 @@ O app mostra:
 - **Horários:** um mapa de calor com os dias e as horas em que você mais dá o play
 - **Comparar:** coloca o seu histórico lado a lado com o de outra pessoa e mostra os artistas que vocês dois curtem
 
-Feito em Python com **Pandas** (para as contas), **Plotly** (para os gráficos)
-e **Streamlit** (para a interface).
+Feito em Python com **Pandas**, **Plotly** e **Streamlit**.
 
 ---
 
-## 🚀 Como rodar
+## Como rodar
 
 ### 1. Peça os seus dados ao Spotify
 
@@ -68,7 +64,7 @@ dados/
     └── ...
 ```
 
-> 🔒 A pasta `dados/` está no `.gitignore`, então os seus dados **nunca** sobem
+> A pasta `dados/` está no `.gitignore`, então os seus dados **nunca** sobem
 > para o GitHub.
 
 ### 4. Rode o app
@@ -88,7 +84,7 @@ pytest
 
 ---
 
-## 🧱 Como o código está organizado
+## Como o código está organizado
 
 ```
 app.py               → a interface (Streamlit)
@@ -115,11 +111,10 @@ tests/               → testes automáticos com pytest
 
 - **Músicas puladas:** o que tocou menos de 30 segundos não entra na conta (é o mesmo critério do Spotify).
 - **Fuso horário:** o Spotify grava tudo em UTC. O app converte para o horário de Brasília, senão quem ouve música às 22h ia aparecer ouvindo à 1h da manhã.
-- **Fonte:** a interface usa a [Bricolage Grotesque](https://fonts.google.com/specimen/Bricolage+Grotesque), do Google Fonts. Para trocar, edite o bloco `<style>` no começo do `app.py` e a constante `FONTE` em `src/visualizador.py`.
 
 ---
 
-## 👥 Divisão de tarefas
+## Divisão de tarefas
 
 O trabalho foi dividido em três partes do mesmo tamanho, uma para cada pessoa.
 As decisões de orientação a objetos e o diagrama de classes foram feitos em
@@ -131,7 +126,7 @@ conjunto, e cada uma revisou o código das outras antes de juntar tudo.
 | **Clara** | Análises com Pandas: `Historico`, `Perfil` e os analisadores (top artistas, mês a mês, horários), incluindo a conversão de fuso horário e a comparação entre duas pessoas | `src/historico.py`, `src/analisador.py`, `tests/test_historico.py` |
 | **Helena** | Interface e visual: o app em Streamlit, os gráficos em Plotly, a identidade visual (fonte e cores) e a documentação | `app.py`, `src/visualizador.py`, `.streamlit/`, `README.md` |
 
-## 💡 Aprendizados
+## Aprendizados
 
 **O que deu certo**
 - Dividir o código em classes com uma responsabilidade cada deixou o trabalho em grupo muito mais fácil: cada uma mexia no seu arquivo sem quebrar o das outras.
