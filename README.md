@@ -8,7 +8,7 @@ O app mostra:
 - **Top artistas:** quem mais tocou no seu fone, desde sempre
 - **Mês a mês:** como o seu tempo ouvindo música mudou ao longo dos anos
 - **Horários:** um mapa de calor com os dias e as horas em que você mais dá o play
-- **Comparar:** coloca o seu histórico lado a lado com o de outra pessoa e mostra os artistas que vocês dois curtem
+- **Comparar:** coloca o seu histórico lado a lado com o de outra pessoa e mostra os artistas que vocês dois gostam
 
 Feito em Python com **Pandas**, **Plotly** e **Streamlit**.
 
