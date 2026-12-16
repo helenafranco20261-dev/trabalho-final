@@ -57,3 +57,26 @@ class CarregadorSpotify:
             )
 
         return None
+
+
+class CarregadorUpload(CarregadorSpotify):
+    """Lê os arquivos enviados pelo navegador, em vez de uma pasta.
+    Herda o `_converter`, então só muda de onde os dados vêm."""
+
+    def __init__(self, arquivos: list):
+        self._arquivos = arquivos
+
+    def carregar(self) -> list[Registro]:
+        registros = []
+        for arquivo in self._arquivos:
+            # Numa pasta, o nome vem com o caminho: "pasta/arquivo.json"
+            if not Path(arquivo.name).name.startswith("Streaming_History_Audio_"):
+                continue
+            arquivo.seek(0)
+            for item in json.load(arquivo):
+                registro = self._converter(item)
+                if registro is not None:
+                    registros.append(registro)
+        if not registros:
+            raise ValueError("Envie os arquivos Streaming_History_Audio_*.json.")
+        return registros

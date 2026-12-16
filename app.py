@@ -5,7 +5,7 @@ Pra rodar:  streamlit run app.py
 import streamlit as st
 
 from src.analisador import AnalisadorArtistas, AnalisadorEvolucao, AnalisadorHorarios
-from src.carregador import CarregadorSpotify
+from src.carregador import CarregadorUpload
 from src.historico import Historico, Perfil
 from src.visualizador import Visualizador
 
@@ -40,11 +40,23 @@ st.markdown(
 )
 
 
-@st.cache_data(show_spinner="Lendo seu histórico...")
-def carregar_historico(pasta: str) -> Historico:
-    """Lê a pasta só uma vez. Depois o Streamlit guarda o resultado na memória,
-    então trocar de aba não faz ler tudo de novo."""
-    return Historico(CarregadorSpotify(pasta).carregar()).sem_puladas()
+@st.cache_data(show_spinner="Lendo seu histórico...", max_entries=10, ttl=3600)
+def carregar_historico(arquivos: list) -> Historico:
+    """Lê os arquivos enviados e guarda o resultado por até uma hora."""
+    return Historico(CarregadorUpload(arquivos).carregar()).sem_puladas()
+
+
+def criar_perfil(nome: str, arquivos: list) -> Perfil:
+    """Monta o perfil, ou mostra o erro e para o app."""
+    try:
+        historico = carregar_historico(arquivos)
+    except (ValueError, KeyError, TypeError, AttributeError):
+        st.error("Não consegui ler. Envie os arquivos `Streaming_History_Audio_*.json` do Spotify.")
+        st.stop()
+    if len(historico) == 0:
+        st.error("Não há reproduções com 30 segundos ou mais nesses arquivos.")
+        st.stop()
+    return Perfil(nome, historico)
 
 
 def mostrar_numeros(perfil: Perfil):
@@ -60,24 +72,23 @@ def mostrar_numeros(perfil: Perfil):
 with st.sidebar:
     st.header("Seus dados")
     nome_a = st.text_input("Seu nome", "Eu")
-    pasta_a = st.text_input("Pasta com os seus JSON", "dados/pessoa_a")
+    arquivos_a = st.file_uploader("A pasta com os seus dados do Spotify", type="json", accept_multiple_files="directory")
 
     st.divider()
     comparar = st.toggle("Comparar com outra pessoa")
     if comparar:
         nome_b = st.text_input("Nome da outra pessoa", "Amigo")
-        pasta_b = st.text_input("Pasta com os JSON dela", "dados/pessoa_b")
+        arquivos_b = st.file_uploader("A pasta com os dados dela", type="json", accept_multiple_files="directory")
 
 # Página principal
 st.title("Meu Spotify em Números 🎧")
 st.caption("Sua história musical inteira, e não só o último ano.")
 
-try:
-    perfil_a = Perfil(nome_a, carregar_historico(pasta_a))
-except FileNotFoundError as erro:
-    st.error(str(erro))
-    st.info("Coloca os arquivos `Streaming_History_Audio_*.json` na pasta e recarrega a página.")
+if not arquivos_a:
+    st.info("Na barra lateral, envie a pasta que o Spotify mandou (descompacte o .zip antes).")
     st.stop()
+
+perfil_a = criar_perfil(nome_a, arquivos_a)
 
 mostrar_numeros(perfil_a)
 
@@ -98,17 +109,16 @@ with abas[2]:
 
 if comparar:
     with abas[3]:
-        try:
-            perfil_b = Perfil(nome_b, carregar_historico(pasta_b))
-        except FileNotFoundError as erro:
-            st.error(str(erro))
+        if not arquivos_b:
+            st.info("Envie na barra lateral a pasta da outra pessoa.")
             st.stop()
+        perfil_b = criar_perfil(nome_b, arquivos_b)
 
         # astype(str) porque a tabela mistura números e nomes na mesma coluna
         st.dataframe(perfil_a.comparar(perfil_b).astype(str))
 
         em_comum = perfil_a.artistas_em_comum(perfil_b)
         if em_comum.empty:
-            st.write("Vocês não têm nenhum artista em comum. Que gostos diferentes! 😅")
+            st.write("Vocês não têm nenhum artista em comum. Que gostos diferentes!")
         else:
             st.plotly_chart(viz.grafico_comparacao(em_comum))
