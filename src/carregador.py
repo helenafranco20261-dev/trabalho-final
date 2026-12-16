@@ -1,9 +1,5 @@
 """
 Lê os arquivos JSON que o Spotify manda e transforma cada linha em um Registro.
-
-Deixei a leitura numa classe separada de propósito: se um dia o Spotify mudar
-o formato dos arquivos (ou se eu quiser ler de outro lugar), só esta classe
-precisa mudar. O resto do programa nem fica sabendo.
 """
 
 import json
@@ -39,11 +35,9 @@ class CarregadorSpotify:
     def _converter(self, item: dict) -> Registro | None:
         """Pega um item do JSON e devolve uma música, um podcast ou None."""
         # O Spotify grava a data em UTC com um "Z" no final.
-        # Troco o "Z" por "+00:00" porque é o formato que o Python entende.
         data = datetime.fromisoformat(item["ts"].replace("Z", "+00:00"))
         ms = item.get("ms_played", 0)
 
-        # Se tem nome de faixa, é música
         if item.get("master_metadata_track_name"):
             return RegistroMusica(
                 data,
@@ -53,7 +47,7 @@ class CarregadorSpotify:
                 album=item.get("master_metadata_album_album_name") or "",
             )
 
-        # Se tem nome de episódio, é podcast
+        
         if item.get("episode_name"):
             return RegistroPodcast(
                 data,
@@ -62,6 +56,4 @@ class CarregadorSpotify:
                 episodio=item["episode_name"],
             )
 
-        # Sobrou o que não tem nome nenhum (audiobook, faixa local, item
-        # corrompido...). Como não dá pra saber o que é, a gente ignora.
         return None
