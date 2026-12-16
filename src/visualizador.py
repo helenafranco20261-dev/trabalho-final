@@ -1,13 +1,12 @@
 """
-Os gráficos (feitos com Plotly). Recebe as tabelas prontas dos Analisadores e
-só se preocupa em deixar tudo bonito.
+Os gráficos (feitos com Plotly). Recebe as tabelas prontas dos Analisadores ee deixa mais harmônico
 """
 
 import pandas as pd
 import plotly.express as px
 from plotly.graph_objects import Figure
 
-# Mesma fonte do resto do app, pra ficar tudo combinando
+# Fonte e cor
 FONTE = "Bricolage Grotesque"
 VERDE = "#1DB954"  # o verde do Spotify
 DIAS = ["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom"]
@@ -18,7 +17,6 @@ class Visualizador:
         """Aplica a fonte e o fundo transparente em qualquer gráfico."""
         fig.update_layout(
             font_family=FONTE,
-            # o tema do Streamlit troca a fonte do título, então repito aqui
             title_font_family=FONTE,
             title_font_size=22,
             paper_bgcolor="rgba(0,0,0,0)",
@@ -37,7 +35,7 @@ class Visualizador:
             labels={"minutos": "Minutos", "artista": ""},
             color_discrete_sequence=[VERDE],
         )
-        # Coloca o número 1 em cima, e não lá embaixo
+        # Coloca o número 1 em cima
         fig.update_yaxes(autorange="reversed")
         return self._estilo(fig)
 
