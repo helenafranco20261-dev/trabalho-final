@@ -33,24 +33,33 @@ A pasta é enviada ao servidor onde o app está rodando para ser processada. O c
 
 ## Como rodar no seu computador
  
-Execução local
-
-Tenha o Python 3.10 ou superior instalado.
-bash
+Você precisa do **Python 3.10 ou mais novo**.
+ 
+```bash
 git clone https://github.com/helenafranco20261-dev/trabalho-final.git
 cd trabalho-final
 python -m venv .venv
-
-Ative o ambiente virtual conforme o sistema:
-• Windows: execute .venv\Scripts\activate
-• macOS ou Linux: execute source .venv/bin/activate
-Depois, instale os pacotes e inicie a aplicação:
-bash
+```
+ 
+Ative o ambiente:
+ 
+| Sistema | Comando |
+|---|---|
+| Windows | `.venv\Scripts\activate` |
+| Mac / Linux | `source .venv/bin/activate` |
+ 
+Instale as bibliotecas e rode:
+ 
+```bash
 pip install -r requirements.txt
 streamlit run app.py
-Use o código com cuidado.
-Para executar a suíte de verificação, rode python -m pytest.
----
+```
+ 
+Para rodar os testes:
+ 
+```bash
+python -m pytest
+```
  
 ## Como o código está organizado
  
