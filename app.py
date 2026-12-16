@@ -1,6 +1,4 @@
 """
-Meu Spotify em Números: um Wrapped feito em casa, com a história inteira.
-
 Pra rodar:  streamlit run app.py
 """
 
@@ -26,7 +24,7 @@ st.markdown(
         font-family: 'Bricolage Grotesque', sans-serif !important;
     }
 
-    /* Título principal com cara de letreiro neon */
+    /* Título principal */
     h1 {
         font-family: 'Monoton', cursive !important;
         font-weight: 400 !important;
@@ -58,7 +56,7 @@ def mostrar_numeros(perfil: Perfil):
         coluna.metric(nome, valor)
 
 
-# --- Barra lateral: de onde vêm os dados -----------------------------------
+# Barra lateral: de onde vêm os dados
 with st.sidebar:
     st.header("Seus dados")
     nome_a = st.text_input("Seu nome", "Eu")
@@ -70,9 +68,9 @@ with st.sidebar:
         nome_b = st.text_input("Nome da outra pessoa", "Amigo")
         pasta_b = st.text_input("Pasta com os JSON dela", "dados/pessoa_b")
 
-# --- Página principal ------------------------------------------------------
+# Página principal
 st.title("Meu Spotify em Números 🎧")
-st.caption("Tipo o Wrapped, só que com a sua história inteira, e não só o último ano.")
+st.caption("Sua história musical inteira, e não só o último ano.")
 
 try:
     perfil_a = Perfil(nome_a, carregar_historico(pasta_a))
