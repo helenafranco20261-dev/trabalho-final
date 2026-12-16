@@ -60,17 +60,13 @@ def mostrar_numeros(perfil: Perfil):
 with st.sidebar:
     st.header("Seus dados")
     nome_a = st.text_input("Seu nome", "Eu")
-    pasta_a = st.text_input("Pasta com os seus JSON", "dados/pessoa_a")
+    arquivos_a = st.file_uploader("Seus arquivos JSON", type="json", accept_multiple_files=True)
 
     st.divider()
     comparar = st.toggle("Comparar com outra pessoa")
     if comparar:
         nome_b = st.text_input("Nome da outra pessoa", "Amigo")
-        pasta_b = st.text_input("Pasta com os JSON dela", "dados/pessoa_b")
-
-# Página principal
-st.title("Meu Spotify em Números 🎧")
-st.caption("Sua história musical inteira, e não só o último ano.")
+        arquivos_b = st.file_uploader("Arquivos JSON dela", type="json", accept_multiple_files=True)
 
 try:
     perfil_a = Perfil(nome_a, carregar_historico(pasta_a))
