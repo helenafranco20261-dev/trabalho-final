@@ -1,6 +1,6 @@
 # 🎧 Meu Spotify em Números
 
-Chegou o final do ano, e junto dele um dos momentos mais aguradados por todos os fanáticos por música, o spotify wrapped. Mas uma coisa que percebemos é que ele é limitado, ele só utiliza os dados do último ano e não explora a nossa evolução musical, e por isso, criamos o Meu Spotify em Números, um app que explora verdadeiramente a sua história musical a fundo.
+Chegou o final do ano, e junto dele um dos momentos mais aguardados por todos os fanáticos por música, o spotify wrapped. Mas uma coisa que percebemos é que ele é limitado, ele só utiliza os dados do último ano e não explora a nossa evolução musical, e por isso, criamos o Meu Spotify em Números, um app que explora verdadeiramente a sua história musical a fundo.
 
 O app mostra:
 
@@ -33,34 +33,23 @@ A pasta é enviada ao servidor onde o app está rodando para ser processada. O c
 
 ## Como rodar no seu computador
  
-Você precisa do **Python 3.10 ou mais novo**.
- 
-```bash
-git clone https://github.com/sgcclara1-dotcom/trabalho-final.git
+Execução local
+
+Tenha o Python 3.10 ou superior instalado.
+bash
+git clone https://github.com/helenafranco20261-dev/trabalho-final.git
 cd trabalho-final
 python -m venv .venv
-```
- 
-Ative o ambiente:
- 
-| Sistema | Comando |
-|---|---|
-| Windows | `.venv\Scripts\activate` |
-| Mac / Linux | `source .venv/bin/activate` |
- 
-Instale as bibliotecas e rode:
- 
-```bash
+
+Ative o ambiente virtual conforme o sistema:
+• Windows: execute .venv\Scripts\activate
+• macOS ou Linux: execute source .venv/bin/activate
+Depois, instale os pacotes e inicie a aplicação:
+bash
 pip install -r requirements.txt
 streamlit run app.py
-```
- 
-Para rodar os testes:
- 
-```bash
-python -m pytest
-```
- 
+Use o código com cuidado.
+Para executar a suíte de verificação, rode python -m pytest.
 ---
  
 ## Como o código está organizado
