@@ -1,7 +1,6 @@
 """
 `Historico` é a lista de tudo que a pessoa ouviu.
 `Perfil` junta um nome com um histórico, pra dar pra comparar duas pessoas.
-
 Os dois usam composição: um Historico TEM vários Registros, e um Perfil TEM
 um Historico.
 """
@@ -17,7 +16,6 @@ class Historico:
     """Guarda vários Registros e sabe virar uma tabela do Pandas."""
 
     def __init__(self, registros: list[Registro]):
-        # Faço uma cópia da lista pra ninguém de fora mexer nela sem querer.
         self._registros = list(registros)
 
     def __len__(self) -> int:
@@ -48,7 +46,7 @@ class Perfil:
         self.historico = historico
 
     def numeros(self) -> dict:
-        """Os números principais do perfil, tipo a capa de um Wrapped."""
+        """Os números principais do perfil."""
         df = self.historico.para_dataframe()
         if df.empty:
             return {
