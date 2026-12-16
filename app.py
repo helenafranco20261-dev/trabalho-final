@@ -5,7 +5,7 @@ Pra rodar:  streamlit run app.py
 import streamlit as st
 
 from src.analisador import AnalisadorArtistas, AnalisadorEvolucao, AnalisadorHorarios
-from src.carregador import CarregadorSpotify
+from src.carregador import CarregadorUpload
 from src.historico import Historico, Perfil
 from src.visualizador import Visualizador
 
