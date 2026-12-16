@@ -105,6 +105,6 @@ if comparar:
 
         em_comum = perfil_a.artistas_em_comum(perfil_b)
         if em_comum.empty:
-            st.write("Vocês não têm nenhum artista em comum. Que gostos diferentes! 😅")
+            st.write("Vocês não têm nenhum artista em comum. Que gostos diferentes!")
         else:
             st.plotly_chart(viz.grafico_comparacao(em_comum))
