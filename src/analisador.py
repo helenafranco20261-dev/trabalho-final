@@ -2,8 +2,7 @@
 As contas do app. Cada análise é uma classe, e todas têm o método `analisar()`.
 
 Isso é polimorfismo: o app só chama `analisar()` e cada classe resolve do seu
-jeito. Se eu quiser inventar uma análise nova, é só criar mais uma filha,
-sem mexer no resto.
+jeito.
 """
 
 from abc import ABC, abstractmethod
